@@ -1,0 +1,61 @@
+/* Fitness Centres page. Same sizing idea as the home page: 1rem = 16px on a 390px iPhone and it scales with width. */
+html{font-size:clamp(13px,calc(min(100vw,430px)/24.375),17.6px);-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9eef4;font-family:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;color:#0d1b2a}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.fc-app{max-width:430px;min-height:100vh;margin:0 auto;background:#fff;padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+
+/* header: teal glow, hero picture, back / location / search */
+.fc-head{position:relative;height:15.4rem;background:radial-gradient(ellipse 15.8rem 11.2rem at 50% 0,#0f7091 0%,#fff 100%)}
+.fc-head>img{position:absolute;left:0;top:5.55rem;width:100%;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1.4rem);mask-image:linear-gradient(to bottom,transparent 0,#000 1.4rem)}
+.fc-top{position:absolute;z-index:2;left:1rem;right:1rem;top:calc(.7rem + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center}
+.circle-btn{width:2rem;height:2rem;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 .05rem .3rem rgba(0,0,0,.1)}
+.circle-btn svg{width:1rem;height:1rem}
+.loc-pill{display:flex;align-items:center;gap:.35rem;background:#fff;border:0;border-radius:2rem;padding:.42rem .75rem;font-size:.8rem;font-weight:500;cursor:pointer;max-width:12.5rem;box-shadow:0 .05rem .3rem rgba(0,0,0,.1)}
+.loc-pill svg{flex:none}
+.loc-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* title block */
+.fc-intro{text-align:center;padding:0 1.3rem}
+.fc-intro h1{font:400 2.3rem/1 "Anton","Figtree",sans-serif;letter-spacing:.01em;color:#0b2545}
+.sub{margin-top:.6rem;font-size:.82rem;line-height:1.35;color:#6b7280}
+.eta{margin-top:.9rem;display:flex;justify-content:center;align-items:center;gap:.3rem;font-size:.72rem;font-weight:600;color:#4b5563}
+
+/* filter chips (scroll sideways) */
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding:1rem 1.15rem .2rem;scrollbar-width:none}
+.chips::-webkit-scrollbar,.cats::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:.3rem;height:2rem;padding:0 .75rem;border:1.5px solid #c8d0d8;border-radius:2rem;background:#fff;font-size:.8rem;font-weight:500;white-space:nowrap;cursor:pointer}
+.chip .dd{opacity:.75}
+
+/* workout-type tabs (scroll sideways) */
+.cats{display:flex;gap:.3rem;overflow-x:auto;margin-top:.6rem;padding:.9rem 1.15rem 0;border-bottom:1px solid #e5e8ec;scrollbar-width:none}
+.cat{flex:0 0 4rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:0 0 .5rem;background:none;border:0;border-bottom:.14rem solid transparent;margin-bottom:-1px;
+  font-size:.68rem;line-height:1.2;color:#222;text-align:center;cursor:pointer}
+.cat img{width:2.3rem;height:2.3rem;border-radius:.5rem;object-fit:cover;display:block}
+.cat.on{border-bottom-color:#e53935;font-weight:700;color:#0d1b2a}
+
+/* gym list */
+.fc-list{display:flex;flex-direction:column;gap:1.4rem;padding:1.1rem 1.15rem 0}
+.fc-msg{font-size:.85rem;color:#6b7683;padding:1rem 0;background:none;border:0;text-align:left;font-family:inherit}
+button.fc-msg{color:#0f4ff0;cursor:pointer;font-weight:600}
+.fc-photo{position:relative;aspect-ratio:535/305;border-radius:.65rem;overflow:hidden;background:#e6ebf1}
+.fc-photo>img{width:100%;height:100%;object-fit:cover;display:block}
+.heart{position:absolute;top:.4rem;right:.45rem;width:1.8rem;height:1.8rem;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.heart svg{width:1.3rem;height:1.3rem;fill:none;stroke:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.5))}
+.heart.on svg{fill:#e53935;stroke:#e53935}
+.fc-info{display:flex;align-items:center;gap:.6rem;margin-top:.6rem}
+.fc-logo{position:relative;flex:none;width:2.7rem;height:2.7rem;border-radius:.55rem;border:1px solid #dfe4ea;background:#fff;display:grid;place-items:center;font:.95rem "Anton",sans-serif;color:#0d1b2a}
+.fc-logo>img{width:100%;height:100%;object-fit:contain;border-radius:.5rem;display:block}
+.verified{position:absolute;right:-.3rem;bottom:-.3rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#2b6cf0;border:2px solid #fff;display:grid;place-items:center}
+.fc-text{flex:1;min-width:0}
+.fc-text h2{font-size:.98rem;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-area{font-size:.75rem;color:#7a8591;line-height:1.3}
+.fc-rate{font-size:.75rem;font-weight:700;margin-top:.1rem}
+.info{flex:none;width:1.5rem;height:1.5rem;display:grid;place-items:center;background:none;border:0;color:#8a949e;cursor:pointer}
+.info svg{width:1.1rem;height:1.1rem}
+a:focus-visible,button:focus-visible{outline:.15rem solid #0f4ff0;outline-offset:.15rem;border-radius:.6rem}
+.fc-card{cursor:pointer}
+.fc-text h2 a{color:inherit}

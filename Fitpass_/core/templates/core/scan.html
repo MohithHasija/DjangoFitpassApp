@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Scan QR code - {{ gym.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/scan.css' %}?v=2">
+</head>
+<body class="sc">
+<div class="sc-app" id="scan" data-checkin="{% url 'booking_check_in' booking.number %}" data-csrf="{{ csrf_token }}">
+
+  <header class="sc-top">
+    <button class="circle-btn" id="torch" type="button" aria-label="Flash">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2" stroke-linejoin="round"><path d="M13 2 5 13.500h6L10 22l8-11.500h-6z"/></svg>
+    </button>
+    <a class="circle-btn" id="sc-close" href="{% url 'home' %}" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </a>
+  </header>
+
+  <div class="sc-title">
+    <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#e0484a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M14 14h3v3M21 14v.1M14 21h3M21 17v4"/></svg>
+    <h1>Scan QR code</h1>
+  </div>
+
+  <div class="sc-frame">
+    <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bm"></i>
+    <div class="sc-cam">
+      <video id="cam" playsinline muted autoplay></video>
+      <p class="sc-msg" id="cam-msg" hidden></p>
+    </div>
+  </div>
+
+  <label class="sc-upload" id="upload-label">
+    <input type="file" id="pick" accept="image/*" hidden>Upload from gallery
+  </label>
+
+  <p class="sc-hint">Scan the QR code with your phone's camera to start your session or get more details!</p>
+
+  <div class="sc-actions">
+    <button class="sc-btn" id="rescan" type="button">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><path d="M14 14h3v3M21 14v.1M14 21h3M21 17v4"/></svg>
+      Scan QR code
+    </button>
+    <button class="sc-link" type="button" data-noop>
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#8a949e" stroke-width="1.800" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 1 0 4v1.500h18V16a2 2 0 0 1 0-4v0a2 2 0 0 0 0-4V6.500H3z"/><path d="M9 7v10" stroke-dasharray="2 2"/></svg>
+      Show your pass
+    </button>
+  </div>
+</div>
+<script src="{% static 'core/js/scan.js' %}?v=1"></script>
+</body>
+</html>

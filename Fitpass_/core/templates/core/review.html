@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Review and confirm - {{ gym.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/booking.css' %}?v=2">
+</head>
+<body>
+<div class="rv-app" id="review" data-date="{{ date }}" data-time="{{ time }}" data-book-url="{% url 'gym_book' gym.id %}" data-csrf="{{ csrf_token }}">
+  <div class="rv-hero" style="--photo:url('{{ gym.photo.url }}')"></div>
+
+  <header class="rv-top">
+    <a class="circle-btn glass" href="{% url 'gym_detail' gym.id %}" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </a>
+    <h1>Review and confirm</h1>
+    <span class="rv-spacer"></span>
+  </header>
+
+  <section class="ticket">
+    <div class="ticket-top">
+      <div class="fp-logo" aria-label="Fitpass">
+        <svg viewBox="0 0 28 30" width="26" height="28"><path d="M2 5h24M5 2v6M23 2v6" stroke="#0d1b2a" stroke-width="2" stroke-linecap="round"/><path d="M3 12l11 16L25 12" fill="none" stroke="#e0484a" stroke-width="5.500" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <span class="fp-word"><b>FIT</b>PASS<sup>®</sup></span>
+      </div>
+      <hr class="dash">
+      <h2 class="t-title">{{ workout }}</h2>
+      <p class="t-when" data-when data-date="{{ date }}" data-time="{{ time }}"></p>
+      <p class="t-dur"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0d1b2a" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4.500l2.500 1.500M9.500 3h5"/></svg>~{{ duration }} min</p>
+    </div>
+    <div class="ticket-cut"><i class="notch l"></i><i class="notch r"></i></div>
+    <div class="ticket-gym">
+      <span class="rv-logo">
+        {% if gym.logo %}<img src="{{ gym.logo.url }}" alt="">{% else %}{{ gym.initials }}{% endif %}
+        <i class="verified"><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i>
+      </span>
+      <div class="rv-gymtext">
+        <h3>{{ gym.name }}</h3>
+        {% if gym.area %}<p>{{ gym.area }}</p>{% endif %}
+      </div>
+      <button class="info" type="button" data-noop aria-label="Details"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.600"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <button class="ticket-dir" type="button" data-noop>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e0484a" stroke-width="2.200"><path d="M12 21s-7-6.200-7-11.200a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.400"/></svg>
+      Get Directions
+    </button>
+  </section>
+
+  <section class="rv-block">
+    <h3 class="sec">Instructions</h3>
+    <ol class="instr">
+      {% for text in instructions %}<li><span class="num">{{ forloop.counter }}</span><span>{{ text }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  <section class="rv-block">
+    <h3 class="sec">What To Bring</h3>
+    <ul class="bring-list">
+      {% for label, icon in bring %}<li><span class="ico" data-icon="{{ icon }}"></span><span class="txt">{{ label }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <div class="swipe-sheet">
+    <div class="swipe" id="swipe">
+      <div class="knob" id="knob" role="button" tabindex="0" aria-label="Swipe to confirm">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><path d="m5 6 6 6-6 6M12 6l6 6-6 6"/></svg>
+      </div>
+      <span class="swipe-label">SWIPE TO CONFIRM</span>
+    </div>
+    <p class="swipe-err" id="swipe-err" hidden></p>
+  </div>
+</div>
+<script src="{% static 'core/js/when.js' %}?v=1"></script>
+<script src="{% static 'core/js/icons.js' %}?v=1"></script>
+<script src="{% static 'core/js/review.js' %}?v=2"></script>
+</body>
+</html>

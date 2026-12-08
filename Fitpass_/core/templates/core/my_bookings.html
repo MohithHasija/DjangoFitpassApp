@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My bookings - Fitpass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/account.css' %}?v=2">
+</head>
+<body class="mb">
+<div class="mb-app" id="mb" data-api="{% url 'my_bookings_api' %}">
+  <header class="mb-head">
+    <img src="{% static 'core/img/mybookings_hero.jpg' %}" alt="">
+    <a class="circle-btn back" id="mb-back" href="{% url 'profile' %}" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></a>
+  </header>
+  <h1 class="mb-title">My bookings</h1>
+
+  <section class="mb-stats">
+    <div><b id="n-total">0</b><span>Bookings</span></div>
+    <div><b id="n-confirmed">0</b><span>Confirmed</span></div>
+    <div><b id="n-cancelled">0</b><span>Cancelled</span></div>
+  </section>
+
+  <section id="mb-upcoming" hidden>
+    <h2 class="mb-label"><span>UPCOMING BOOKINGS</span></h2>
+    <div id="mb-upcoming-list"></div>
+  </section>
+
+  <section>
+    <h2 class="mb-label"><span>PREVIOUS BOOKINGS</span></h2>
+    <nav class="mb-tabs" id="mb-tabs" aria-label="Booking types">
+      <button class="tab on" type="button"><span class="ico"><img src="{% static 'core/img/tabs/all.png' %}" alt=""></span><span class="tx">All</span></button>
+      <button class="tab" type="button"><span class="ico"><img src="{% static 'core/img/icons/fitpass.png' %}" alt=""></span><span class="tx">At Studio</span></button>
+      <button class="tab" type="button"><span class="ico"><img src="{% static 'core/img/icons/fitcoach.png' %}" alt=""></span><span class="tx">At Home</span></button>
+      <button class="tab" type="button"><span class="ico"><img src="{% static 'core/img/icons/fitfeast.png' %}" alt=""></span><span class="tx">Nutrition</span></button>
+      <button class="tab" type="button"><span class="ico"><img src="{% static 'core/img/icons/sports.png' %}" alt=""></span><span class="tx">Sports</span></button>
+      <button class="tab" type="button"><span class="ico"><img src="{% static 'core/img/icons/fitheal.png' %}" alt=""></span><span class="tx">Doctors</span></button>
+    </nav>
+    <ul class="mb-list" id="mb-list"><li class="mb-empty">Loading…</li></ul>
+  </section>
+</div>
+<script src="{% static 'core/js/when.js' %}?v=2"></script>
+<script src="{% static 'core/js/mybookings.js' %}?v=1"></script>
+</body>
+</html>

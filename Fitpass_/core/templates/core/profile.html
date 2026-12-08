@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profile &amp; settings - Fitpass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/account.css' %}?v=2">
+</head>
+<body class="pf">
+<div class="pf-app">
+
+  <div class="pf-bar" id="pf-bar" aria-hidden="true">
+    <a class="bar-btn back" href="{% url 'home' %}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></a>
+    <h2>Profile &amp; settings</h2>
+    <button class="bar-btn" type="button" data-noop tabindex="-1"><span data-icon="edit"></span></button>
+  </div>
+
+  <header class="pf-head">
+    <a class="circle-btn back" href="{% url 'home' %}" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></a>
+    <button class="circle-btn" type="button" data-noop aria-label="Edit profile"><span data-icon="edit"></span></button>
+    <img class="pf-avatar" src="{% static 'core/img/user.png' %}" alt="">
+    <h1 class="pf-name">{{ profile.name }}</h1>
+    <p class="pf-id"><span class="vmark" data-icon="fpmark"></span>ID — <b>{{ profile.fitpass_id }}</b></p>
+  </header>
+
+  <section class="pf-stats">
+    <div><b>{{ facts.height }}</b><span>Height (ft)</span></div>
+    <div><b>{{ facts.weight }}</b><span>Weight (kg)</span></div>
+    <div><b>{{ facts.bmi }}</b><span>BMI</span></div>
+  </section>
+
+  <section class="pf-member">
+    <p class="since"><span>MEMBER SINCE</span><em>{{ profile.member_since }}</em></p>
+    <h2>FITPASS <i>PRO</i></h2>
+    <p class="ends"><span data-icon="clock"></span>Membership ends on <b>{{ profile.membership_ends }}</b></p>
+    <a class="manage" href="#"><span>Manage membership</span><span data-icon="chev"></span></a>
+  </section>
+
+  <section class="pf-cards">
+    <article class="pf-card voucher">
+      <span class="ci" data-icon="voucher"></span>
+      <p class="cl">VOUCHER BALANCE</p>
+      <p class="cv">₹0</p>
+      <a href="#">+ Add Balance</a>
+    </article>
+    <article class="pf-card invite">
+      <span class="ci" data-icon="invite"></span>
+      <p class="ct">Invite Friends</p>
+      <p class="cd">Get friends to join FITPASS &amp; get benefits</p>
+      <a href="#">+ Invite now</a>
+    </article>
+  </section>
+
+  <ul class="pf-list">
+    {% for row in main %}<li><a href="{{ row.href }}"><span class="ri" data-icon="{{ row.icon }}"></span>
+      <span class="rt"><b>{{ row.title }}</b>{% if row.balance %}<small>Balance: <em class="bal">{{ row.balance }}</em></small>{% else %}<small>{{ row.sub }}</small>{% endif %}</span><span class="rc" data-icon="chev"></span></a></li>
+    {% endfor %}
+  </ul>
+
+  <p class="pf-others"><span>OTHERS</span></p>
+  <ul class="pf-list tight">
+    {% for row in others %}<li><a href="{{ row.href }}"><span class="ri" data-icon="{{ row.icon }}"></span>
+      <span class="rt"><b>{{ row.title }}</b></span><span class="rc" data-icon="chev"></span></a></li>
+    {% endfor %}
+  </ul>
+
+  <a class="pf-logout" href="#"><span class="ri" data-icon="logout"></span><span class="rt"><b>Logout</b></span><span class="rc" data-icon="chev"></span></a>
+</div>
+<script src="{% static 'core/js/profile.js' %}?v=1"></script>
+</body>
+</html>

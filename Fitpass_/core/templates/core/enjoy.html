@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enjoy your session - {{ gym.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/scan.css' %}?v=2">
+</head>
+<body class="en">
+<div class="en-app">
+  <a class="circle-btn en-close" href="{% url 'home' %}" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </a>
+  <div class="rings" aria-hidden="true"><i class="ring outer"></i><i class="ring inner"></i></div>
+  <div class="en-center">
+    <div class="en-avatar"><img src="{% static 'core/img/avatar.png' %}" alt=""><i class="ok"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i></div>
+    <h1>Enjoy your session!</h1>
+  </div>
+</div>
+</body>
+</html>

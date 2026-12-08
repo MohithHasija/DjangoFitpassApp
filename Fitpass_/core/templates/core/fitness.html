@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fitness Centres - Fitpass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/fitness.css' %}?v=2">
+</head>
+<body>
+<div class="fc-app">
+
+  <header class="fc-head">
+    <img src="{% static 'core/img/fitness_hero.jpg' %}" alt="">
+    <div class="fc-top">
+      <a class="circle-btn" href="{% url 'home' %}" aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+      </a>
+      <button class="loc-pill" id="loc-btn" type="button">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#e53935" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.800 12 21 12 21z"/><circle cx="12" cy="9.800" r="2.400" fill="#e53935" stroke="none"/></svg>
+        <span id="loc-name">Detecting location…</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#555" stroke-width="2.400" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <a class="circle-btn" href="#" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.400" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="fc-intro">
+    <h1>FITNESS CENTRES</h1>
+    <p class="sub">Access gyms, Yoga, Zumba, HIIT &amp; more to find your fit at our premium fitness centres.</p>
+    <p class="eta"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#e53935" stroke-width="2.200" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4.500l2.500 1.500M9.500 3h5"/></svg>~60 min</p>
+  </section>
+
+  <div class="chips" aria-label="Filters">
+    <button class="chip" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V5M3.500 8.500 7 5l3.500 3.500M17 4v15M13.500 15.500 17 19l3.500-3.500"/></svg>Sort<svg class="dd" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="chip" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><circle cx="14" cy="7" r="2.200"/><circle cx="10" cy="17" r="2.200"/></svg>Filter<svg class="dd" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="chip" type="button">Rating 4.0+</button>
+    <button class="chip" type="button">Open<svg class="dd" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <button class="chip" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.500s-7.500-4.600-9.300-9.200C1.600 8.200 3.400 5 6.600 5c2 0 3.500 1.200 5.400 3.200C13.900 6.200 15.400 5 17.400 5c3.200 0 5 3.200 3.900 6.300-1.800 4.600-9.300 9.200-9.300 9.200z"/></svg>Favourites</button>
+  </div>
+
+  <nav class="cats" aria-label="Workout types">
+    <button class="cat on" type="button"><img src="{% static 'core/img/cats/all.png' %}" alt=""><span>All Workouts</span></button>
+    {% for name, slug in categories %}
+    <button class="cat" type="button" data-slug="{{ slug }}"><img src="{% static 'core/img/cats/' %}{{ slug }}.png" alt=""><span>{{ name }}</span></button>
+    {% endfor %}
+  </nav>
+
+  <section class="fc-list" id="fc-list"
+           data-api="{% url 'gyms_api' %}"
+           data-img1="{% static 'core/img/gyms/gym1.jpg' %}"
+           data-img2="{% static 'core/img/gyms/gym2.jpg' %}">
+    <p class="fc-msg">Loading gyms…</p>
+  </section>
+
+</div>
+<script src="{% static 'core/js/location.js' %}?v=7"></script>
+<script src="{% static 'core/js/fitness.js' %}?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book a session - {{ gym.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/book.css' %}?v=3">
+</head>
+<body>
+<div class="bk-app">
+
+  <header class="bk-top">
+    <a class="circle-btn" id="bk-back" href="{% url 'fitness_centres' %}" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+    </a>
+    <h1>Book a session</h1>
+    <span class="bk-spacer"></span>
+  </header>
+
+  <section class="bk-gym">
+    <span class="bk-logo">
+      {% if gym.logo %}<img src="{{ gym.logo.url }}" alt="">{% else %}{{ gym.initials }}{% endif %}
+      <i class="verified"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i>
+    </span>
+    <div class="bk-meta">
+      <h2>{{ gym.name }}</h2>
+      {% if gym.area %}<p class="area">{{ gym.area }}</p>{% endif %}
+      {% if gym.rating is not None %}<p class="rate">★ {{ gym.rating|floatformat:1 }}</p>{% endif %}
+    </div>
+    <button class="info" type="button" aria-label="Details">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.600"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.2" stroke-linecap="round"/></svg>
+    </button>
+  </section>
+
+  <section class="bk-gallery">
+    <div class="shot"><img src="{{ gym.photo.url }}" alt="{{ gym.name }}"></div>
+  </section>
+
+  <nav class="days" id="days" aria-label="Choose a date"></nav>
+
+  <section class="slots" id="slots" data-label="Gym Workout" data-gym="{{ gym.id }}" data-gym-name="{{ gym.name }}"
+           data-review="{% url 'gym_review' gym.id %}" data-active="{% url 'gym_active_bookings' gym.id %}"></section>
+
+</div>
+<script src="{% static 'core/js/book.js' %}?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fitpass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/home.css' %}?v=10">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <button class="loc" id="loc-btn" type="button">
+      <span class="loc-icon"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 11 21 3l-8 18-2-8z" fill="#e53935"/></svg></span>
+      <span class="loc-text">
+        <strong id="loc-name">Detecting location…</strong>
+        <small id="loc-weather">&nbsp;</small>
+      </span>
+      <svg class="chev" viewBox="0 0 24 24" width="18" height="18"><path d="m6 9 6 6 6-6" fill="none" stroke="#555" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="wallet"><span class="coin"></span>₹0<a class="avatar" href="{% url 'profile' %}" aria-label="Profile"><img src="{% static 'core/img/user.png' %}" alt=""></a></div>
+  </header>
+
+  <main>
+    <section class="promo">
+      <article class="card">
+        <img src="{% static 'core/img/nutrition_art.png' %}" alt="">
+        <h2>Set up your<b class="green">Nutrition</b></h2>
+        <a class="btn green-bg" href="#">Setup now</a>
+      </article>
+      <article class="card">
+        <img src="{% static 'core/img/plan_art.png' %}" alt="">
+        <h2>Get your own<b class="blue">Exercise plan</b></h2>
+        <a class="btn blue-bg" href="#">Setup now</a>
+      </article>
+    </section>
+
+    <nav class="services" aria-label="Services">
+      {% for name, slug, url in services %}
+      <a href="{% if url %}{% url url %}{% else %}#{% endif %}" class="svc" data-slug="{{ slug }}">
+        <img src="{% static 'core/img/icons/' %}{{ slug }}.png" alt="">
+        <span class="lbl">{{ name }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+
+    <section class="mind">
+      <h3>What's on your mind</h3>
+      <div class="tiles">
+        {% for name, slug in categories %}
+        <a href="#" class="tile" data-slug="{{ slug }}"><img src="{% static 'core/img/' %}{{ slug }}.png" alt="{{ name }}"></a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="gyms">
+      <div class="gyms-head">
+        <h3>Fitness Centres Near You</h3>
+        <a href="#" class="viewall">View all</a>
+      </div>
+      <div class="gym-row" id="gym-row"
+           data-api="{% url 'gyms_api' %}"
+           data-img1="{% static 'core/img/gyms/gym1.jpg' %}"
+           data-img2="{% static 'core/img/gyms/gym2.jpg' %}">
+        <article class="gym skeleton"><div class="gym-img"></div></article>
+        <article class="gym skeleton"><div class="gym-img"></div></article>
+        <article class="gym skeleton"><div class="gym-img"></div></article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="getready" id="getready" data-api="{% url 'upcoming_bookings' %}" hidden>
+    <span class="gr-tag" id="gr-tag" hidden>On Going Workout</span>
+    <div class="gr-track" id="gr-track"></div>
+    <div class="gr-dots" id="gr-dots"></div>
+  </aside>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#" class="tab active"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v8c0 4 3.5 6.5 8 8 4.5-1.5 8-4 8-8V6z" fill="#e53935"/></svg>Home</a>
+    <a href="#" class="tab"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Challenges</a>
+    <a href="#" class="tab plus" aria-label="Add"><span><svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></span></a>
+    <a href="#" class="tab"><svg viewBox="0 0 24 24"><path d="M5 3h9l3 3v15H5zM8 10h6M8 14h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Nutrition</a>
+    <a href="#" class="tab"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8a3 3 0 0 1 6 0" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Store</a>
+  </nav>
+</div>
+<script src="{% static 'core/js/when.js' %}?v=2"></script>
+<script src="{% static 'core/js/location.js' %}?v=7"></script>
+<script src="{% static 'core/js/upcoming.js' %}?v=2"></script>
+<script src="{% static 'core/js/home.js' %}?v=8"></script>
+</body>
+</html>

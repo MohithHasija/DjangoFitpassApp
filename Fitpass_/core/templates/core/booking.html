@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Booking #{{ booking.number }} - {{ gym.name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/booking.css' %}?v=2">
+</head>
+<body class="bd">
+<div class="bd-app">
+  <header class="bd-top">
+    <span class="bd-spacer"></span>
+    <h1>Booking #{{ booking.number }}</h1>
+    <a class="circle-btn" href="{% url 'gym_detail' gym.id %}" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0d1b2a" stroke-width="2.600" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </a>
+  </header>
+
+  <section class="bd-details">
+    <h2 class="sec">Booking details</h2>
+
+    <div class="bd-row">
+      <span class="bd-ico"><img class="bd-thumb" src="{{ gym.photo.url }}" alt=""></span>
+      <div class="bd-body">
+        <div class="bd-line"><h3>{{ booking.workout }}</h3>
+          <span class="status {{ booking.status }}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9.500 15l2 2 3.500-3.500"/></svg>{{ booking.get_status_display }}</span>
+        </div>
+        <p class="muted">{{ booking.duration_min }} min</p>
+      </div>
+    </div>
+
+    <div class="bd-row">
+      <span class="bd-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0d1b2a" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2"/></svg></span>
+      <div class="bd-body">
+        <h3 data-when data-date="{{ date }}" data-time="{{ time }}"></h3>
+        <p class="muted">Cancellation or modification allowed only before 5 minutes of start time.</p>
+      </div>
+    </div>
+
+    <div class="bd-row">
+      <span class="bd-ico"><span class="bd-logo">
+        {% if gym.logo %}<img src="{{ gym.logo.url }}" alt="">{% else %}{{ gym.initials }}{% endif %}
+        <i class="verified"><svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></i>
+      </span></span>
+      <div class="bd-body">
+        <h3>{{ gym.name }}</h3>
+        <p class="muted">{% if gym.area %}{{ gym.area }}{% endif %}{% if gym.rating is not None %} • {{ gym.rating|floatformat:1 }}{% endif %}
+          <button class="dir-pill" type="button"><svg viewBox="0 0 24 24" width="11" height="11" fill="#e0484a"><path d="M12 2.500 21.500 12 12 21.500 2.500 12z"/><path d="M8.500 12.500h5.500m-2-2.500 2.500 2.500-2.500 2.500" stroke="#fff" stroke-width="1.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Direction</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bd-block">
+    <h2 class="sec">What To Bring</h2>
+    <div class="bring-cards">
+      {% for label, icon in bring %}<div class="bring-card"><span class="ico" data-icon="{{ icon }}"></span><span class="txt">{{ label }}</span></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="bd-block">
+    <h2 class="sec">Instructions</h2>
+    <ol class="instr">
+      {% for text in instructions %}<li><span class="num">{{ forloop.counter }}</span><span>{{ text }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+</div>
+<script src="{% static 'core/js/when.js' %}?v=1"></script>
+<script src="{% static 'core/js/icons.js' %}?v=1"></script>
+</body>
+</html>
