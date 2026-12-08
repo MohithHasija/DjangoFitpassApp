@@ -43,6 +43,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'cloudinary_storage',
+    'django.contrib.staticfiles',
+    'cloudinary',
 ]
 
 MIDDLEWARE = [
@@ -133,7 +136,19 @@ MAILERS = {
     },
 }
 
-
+CLOUDINARY_STORAGE = {
+    'CLOUD_NAME': 'flg1500c',
+    'API_KEY': '251238448498657',
+    'API_SECRET': 'DjI5xgoxz9HgwE6DrKT8xlHZViY',
+}
+STORAGES = {
+    "default": {
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 # Added by setup_gyms.py: where uploaded gym photos are stored
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
