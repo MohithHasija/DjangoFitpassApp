@@ -28,8 +28,10 @@ SECRET_KEY = 'django-insecure-$vzp6)lsyf*ukmip^4v=&(04z6nr^eh)14+co48t$a)9lx0ax#
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
 
+ALLOWED_HOSTS = ['djangofitpassapp.onrender.com', 'localhost', '127.0.0.1']
+
+CSRF_TRUSTED_ORIGINS = ['https://onrender.com']
 
 # Application definition
 
