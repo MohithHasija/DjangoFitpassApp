@@ -150,4 +150,3 @@ STORAGES = {
 }
 # Added by setup_gyms.py: where uploaded gym photos are stored
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
